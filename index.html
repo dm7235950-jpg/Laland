@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HOME - Laland</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<script>
+const EDITABLE = {
+  TITULO_PAGINA: "HOME - Laland",
+  LOGO_TEXTO: "Laland.",
+  HERO_TITULO: "Un espacio<br>para respirar<br>& descansar",
+  HERO_SUB: "Bienvenido a mi rincón. Un lugar tranquilo hecho para que te sientas en casa. Sin ruido, solo calma y arte.",
+  HERO_BOTON: "EXPLORAR",
+  SECCION_TEXTO: "— ZONA RELAX —",
+  FOOTER_TEXTO: "© 2026 — Laland",
+  LINK_CANCIONES: "https://canciones-phi.vercel.app/",
+  LINK_PELICULAS: "https://blog-admh-46.vercel.app/",
+  LINK_COLECCION: "",
+  IMG_FONDO_HERO: "https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?q=80&w=1200",
+  IMG_CANCIONES: "https://images.unsplash.com/photo-1510915361894-db8b60106cb1?q=80&w=600",
+  IMG_PELICULAS: "https://images.unsplash.com/photo-1485846234645-a62644f84728?q=80&w=600",
+  IMG_JUEGOS: "https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=600",
+  IMG_LUCES: "https://images.unsplash.com/photo-1565538810643-b5bdb714032a?q=80&w=600",
+  COLOR_FONDO: "#FBF8F5",
+  COLOR_TEXTO: "#4A3C32",
+  COLOR_ACENTO: "#4A3C32",
+  COLOR_HERO_BG: "#EFE8DF",
+};
+</script>
+<style>
+  html{ scroll-behavior:smooth; }
+  body{ margin:0; font-family:'Cormorant Garamond', Georgia, serif; overflow-x:hidden; }
+  .card{ transition: transform 0.5s, box-shadow 0.5s; border-radius:38px !important; }
+  .card:hover{ transform: translateY(-10px) scale(1.02); box-shadow: 0 25px 50px rgba(74,60,50,0.18); }
+  .card img{ transition: transform 0.9s; border-radius:38px; } .card:hover img{ transform: scale(1.1); }
+  .reveal{ opacity:0; transform: translateY(30px); transition: all 0.8s; }
+  .reveal.active{ opacity:1; transform: translateY(0); }
+  input[type=range]{ width:100%; accent-color:#4A3C32; }
+  .glass{
+    background: rgba(255,255,255,0.22);
+    backdrop-filter: blur(28px) saturate(180%);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    border: 1px solid rgba(255,255,255,0.65);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.8), inset 0 -1px 0 rgba(255,255,255,0.25);
+    border-radius: 42px;
+  }
+  .glass-inner{
+    background: rgba(255,255,255,0.55);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,0.7);
+    border-radius: 28px;
+  }
+  .glass-btn{
+    background: rgba(255,255,255,0.6);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.7);
+    border-radius: 999px;
+  }
+</style>
+</head>
+<body>
+
+<div id="navbar" style="position:fixed; top:0; width:100%; display:flex; justify-content:space-between; align-items:center; padding:18px 30px; backdrop-filter: blur(14px); border-bottom:1px solid #EAE2D9; z-index:20; box-sizing:border-box;">
+  <div id="logoText" style="font-style:italic; font-size:26px;"></div>
+  <div style="font-family:Inter, sans-serif;">
+    <a href="#menu" style="margin-left:18px; text-decoration:none; color:#8D7B6E; font-size:11px; letter-spacing:2px;">MENÚ</a>
+    <a id="linkColeccion" target="_blank" style="margin-left:18px; text-decoration:none; color:#4A3C32; font-size:11px; letter-spacing:2px;">COLECCION</a>
+  </div>
+</div>
+
+<div id="hero" style="min-height:100vh; display:flex; align-items:center; justify-content:center; padding:110px 8% 60px 8%; position:relative; overflow:hidden;">
+  <div style="position:absolute; inset:0; z-index:0;">
+    <img id="heroBg" style="width:100%; height:100%; object-fit:cover; opacity:0.62; filter: sepia(0.18) brightness(1.05);">
+    <div style="position:absolute; inset:0; background: radial-gradient(ellipse at center, rgba(251,248,245,0.1) 30%, rgba(251,248,245,0.75) 85%);"></div>
+  </div>
+  <div style="position:relative; z-index:3;">
+    <div style="background:rgba(255,255,255,0.93); backdrop-filter: blur(18px); padding:60px 55px; border-radius:40px; max-width:520px; border:1px solid rgba(255,255,255,0.9);">
+      <h1 id="heroTitle" style="font-size:62px; line-height:0.9; font-style:italic; font-weight:300; margin:0;"></h1>
+      <p id="heroSub" style="margin-top:22px; font-family:Inter, sans-serif; font-weight:300; font-size:14.5px; line-height:1.8; color:#6D5D51;"></p>
+      <a href="#menu" id="heroBtn" style="display:inline-block; margin-top:28px; padding:13px 34px; color:white; border-radius:999px; text-decoration:none; font-family:Inter, sans-serif; font-size:11px; letter-spacing:2px;"></a>
+    </div>
+  </div>
+</div>
+
+<p id="zonaText" style="text-align:center; margin:75px 0 30px 0; font-size:10px; letter-spacing:4px; color:#B9A89A; font-family:Inter, sans-serif;"></p>
+
+<div id="menu" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:24px; padding:0 8% 80px 8%;">
+  <a id="aCanciones" class="card reveal" style="text-decoration:none; background:white; border:1px solid #F0E8E0; height:350px; position:relative; display:block; overflow:hidden;">
+    <img id="imgCanciones" style="width:100%; height:100%; object-fit:cover;">
+    <div style="position:absolute; inset:0; background: linear-gradient(to top, rgba(74,60,50,0.85), transparent 65%);"></div>
+    <div style="position:absolute; bottom:0; padding:28px; color:white;"><h3 style="font-style:italic; font-size:30px; margin:0;">Canciones</h3><p style="font-family:Inter, sans-serif; font-size:11px; opacity:0.7;">Ver lista →</p></div>
+  </a>
+  <a id="aPeliculas" target="_blank" class="card reveal" style="text-decoration:none; background:white; border:1px solid #F0E8E0; height:350px; position:relative; display:block; overflow:hidden;">
+    <img id="imgPeliculas" style="width:100%; height:100%; object-fit:cover;">
+    <div style="position:absolute; inset:0; background: linear-gradient(to top, rgba(74,60,50,0.9), transparent 65%);"></div>
+    <div style="position:absolute; bottom:0; padding:28px; color:white;"><h3 style="font-style:italic; font-size:30px; margin:0;">Películas</h3><p style="font-family:Inter, sans-serif; font-size:11px; letter-spacing:1.5px; opacity:0.9; margin-top:6px;">Ver lista →</p></div>
+  </a>
+  <div id="cardJuegos" class="card reveal" style="background:white; border:1px solid #F0E8E0; height:350px; position:relative; display:block; cursor:pointer; overflow:hidden;">
+    <img id="imgJuegos" style="width:100%; height:100%; object-fit:cover;">
+    <div style="position:absolute; inset:0; background: linear-gradient(to top, rgba(74,60,50,0.9), transparent 65%);"></div>
+    <div style="position:absolute; bottom:0; padding:28px; color:white;"><h3 style="font-style:italic; font-size:30px; margin:0;">Juegos</h3><p style="font-family:Inter, sans-serif; font-size:11px; letter-spacing:1.5px; opacity:0.9; margin-top:6px;">Jugar ahora →</p></div>
+  </div>
+  <div id="cardLuces" class="card reveal" style="background:white; border:1px solid #F0E8E0; height:350px; position:relative; display:block; cursor:pointer; overflow:hidden;">
+    <img id="imgLuces" style="width:100%; height:100%; object-fit:cover;">
+    <div style="position:absolute; inset:0; background: linear-gradient(to top, rgba(74,60,50,0.9), transparent 65%);"></div>
+    <div style="position:absolute; bottom:0; padding:28px; color:white;"><h3 style="font-style:italic; font-size:30px; margin:0;">Luces</h3><p style="font-family:Inter, sans-serif; font-size:11px; letter-spacing:1.5px; opacity:0.9; margin-top:6px;">Controlar ahora →</p></div>
+  </div>
+</div>
+
+<footer id="footerText" style="text-align:center; padding:70px 20px; font-size:10px; letter-spacing:2px; color:#B9A89A; font-family:Inter, sans-serif; border-top:1px solid #F0E8E0;"></footer>
+
+<div id="lucesModal" style="display:none; position:fixed; inset:0; z-index:300; background:rgba(251,248,245,0.25); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); align-items:center; justify-content:center; padding:15px;">
+  <div class="glass" style="width:100%; max-width:400px; max-height:92vh; overflow-y:auto; padding:24px;">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h2 style="font-style:italic; font-size:32px; margin:0; color:#4A3C32;">Luces</h2>
+      <button onclick="cerrarLuces()" class="glass-btn" style="width:36px; height:36px; cursor:pointer;">✕</button>
+    </div>
+
+    <div class="glass-inner" style="display:flex; justify-content:space-between; align-items:center; padding:14px 16px; margin-top:18px;">
+      <span style="font-family:Inter, sans-serif; font-size:13px; letter-spacing:1px; color:#4A3C32;">ENCENDIDO / APAGADO</span>
+      <button id="btnPower" onclick="togglePower()" style="width:64px; height:34px; border-radius:999px; border:none; background:#C9BFB6; color:white; font-size:12px; cursor:pointer;">OFF</button>
+    </div>
+
+    <p style="font-family:Inter, sans-serif; font-size:10px; letter-spacing:2px; color:#6D5D51; margin:20px 0 8px 0;">MODO</p>
+    <div style="display:flex; align-items:center; gap:10px;">
+      <button onclick="cambiarModo(-1)" class="glass-btn" style="width:54px; height:54px; font-size:26px; cursor:pointer; flex-shrink:0;">‹</button>
+      <div class="glass-inner" style="flex:1; padding:14px; text-align:center;">
+        <div id="modoNombre" style="font-style:italic; font-size:24px; color:#4A3C32;">Modo 1</div>
+        <div id="modoNum" style="font-family:Inter, sans-serif; font-size:11px; color:#8D7B6E;">1 / 10</div>
+      </div>
+      <button onclick="cambiarModo(1)" class="glass-btn" style="width:54px; height:54px; font-size:26px; cursor:pointer; flex-shrink:0;">›</button>
+    </div>
+
+    <p style="font-family:Inter, sans-serif; font-size:10px; letter-spacing:2px; color:#6D5D51; margin:20px 0 8px 0;">BRILLO <span id="valBrillo">70</span> / 100</p>
+    <input id="sliderBrillo" type="range" min="0" max="100" value="70" oninput="cambiarBrillo(this.value)">
+
+    <p style="font-family:Inter, sans-serif; font-size:10px; letter-spacing:2px; color:#6D5D51; margin:16px 0 8px 0;">VELOCIDAD <span id="valVel">50</span> / 100</p>
+    <input id="sliderVel" type="range" min="0" max="100" value="50" oninput="cambiarVel(this.value)">
+
+    <button id="btnAbrirColor" onclick="toggleColor()" style="width:100%; border:none; background:#4A3C32; color:white; border-radius:999px; padding:14px 20px; margin-top:22px; font-size:12px; letter-spacing:2px; cursor:pointer; display:flex; justify-content:space-between; align-items:center;">
+      <span>🎨 COLOR ESPECÍFICO</span><span id="flechaColor">⌄</span>
+    </button>
+
+    <div id="panelColor" class="glass-inner" style="display:none; margin-top:14px; padding:20px;">
+      <div id="previewColor" style="width:100%; height:110px; border-radius:24px; background:#ff0000; position:relative; overflow:hidden; display:flex; align-items:flex-end; justify-content:center; padding-bottom:12px; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.6); cursor:pointer;">
+        <input id="colorPicker" type="color" value="#ff0000" oninput="cambiarColorHex(this.value)" style="position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer;">
+        <span id="hexTexto" style="position:relative; z-index:2; background:rgba(255,255,255,0.75); backdrop-filter:blur(8px); padding:6px 14px; border-radius:999px; font-family:Inter, sans-serif; font-size:12px; letter-spacing:2px; font-weight:bold; color:#4A3C32; pointer-events:none;">#FF0000</span>
+      </div>
+      <p style="font-size:11px; font-family:Inter, sans-serif; margin:16px 0 4px 0; color:#4A3C32;">Tono <span id="vH">0</span></p>
+      <input id="inH" type="range" min="0" max="360" value="0" oninput="cambiarHSL()">
+      <p style="font-size:11px; font-family:Inter, sans-serif; margin:12px 0 4px 0; color:#4A3C32;">Saturación <span id="vS">100</span>%</p>
+      <input id="inS" type="range" min="0" max="100" value="100" oninput="cambiarHSL()">
+      <p style="font-size:11px; font-family:Inter, sans-serif; margin:12px 0 4px 0; color:#4A3C32;">Luz <span id="vL">50</span>%</p>
+      <input id="inL" type="range" min="0" max="100" value="50" oninput="cambiarHSL()">
+      <button onclick="usarColor()" style="width:100%; border:none; background:#4A3C32; color:white; border-radius:999px; padding:13px; margin-top:18px; font-size:12px; letter-spacing:2px; cursor:pointer;">USAR ESTE COLOR</button>
+    </div>
+  </div>
+</div>
+
+<div id="passModal" style="display:none; position:fixed; inset:0; z-index:400; background:rgba(0,0,0,0.55); backdrop-filter:blur(12px); align-items:center; justify-content:center; padding:20px;">
+  <div class="glass" style="width:100%; max-width:320px; padding:28px; text-align:center;">
+    <h3 style="font-style:italic; font-size:28px; margin:0; color:#4A3C32;">Luces</h3>
+    <p style="font-family:Inter, sans-serif; font-size:12px; color:#6D5D51; margin:8px 0 16px 0;">Escribe tu contraseña</p>
+    <input id="inputPass" type="password" placeholder="Contraseña" style="width:100%; box-sizing:border-box; border:1px solid rgba(255,255,255,0.8); background:rgba(255,255,255,0.7); border-radius:999px; padding:13px 18px; font-size:14px; outline:none; text-align:center;">
+    <p id="passError" style="display:none; font-family:Inter, sans-serif; font-size:11px; color:#c0392b; margin:8px 0 0 0;">Contraseña incorrecta</p>
+    <button onclick="entrarLuces()" style="width:100%; border:none; background:#4A3C32; color:white; border-radius:999px; padding:13px; margin-top:16px; font-size:12px; letter-spacing:2px; cursor:pointer;">ENTRAR</button>
+    <button onclick="cerrarPass()" style="width:100%; border:none; background:transparent; color:#6D5D51; padding:10px; margin-top:6px; font-size:11px; cursor:pointer;">Cancelar</button>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "PEGA_AQUI_TU_APIKEY",
+  authDomain: "PEGA_AQUI_TU_AUTHDOMAIN",
+  databaseURL: "PEGA_AQUI_TU_DATABASEURL",
+  projectId: "PEGA_AQUI_TU_PROJECTID",
+  appId: "PEGA_AQUI_TU_APPID"
+};
+const ADMIN_EMAIL = "admin@laland.app";
+let dbLuces = null;
+let adminLogueado = false;
+try{
+  if(firebaseConfig.databaseURL.indexOf("PEGA_AQUI") === -1){
+    firebase.initializeApp(firebaseConfig);
+    dbLuces = firebase.database();
+    firebase.auth().onAuthStateChanged(function(u){ adminLogueado = !!u; });
+  }
+}catch(e){}
+
+document.title = EDITABLE.TITULO_PAGINA;
+document.body.style.background = EDITABLE.COLOR_FONDO;
+document.body.style.color = EDITABLE.COLOR_TEXTO;
+document.getElementById('logoText').textContent = EDITABLE.LOGO_TEXTO;
+document.getElementById('heroTitle').innerHTML = EDITABLE.HERO_TITULO;
+document.getElementById('heroSub').textContent = EDITABLE.HERO_SUB;
+document.getElementById('heroBtn').textContent = EDITABLE.HERO_BOTON;
+document.getElementById('heroBtn').style.background = EDITABLE.COLOR_ACENTO;
+document.getElementById('zonaText').textContent = EDITABLE.SECCION_TEXTO;
+document.getElementById('footerText').textContent = EDITABLE.FOOTER_TEXTO;
+document.getElementById('hero').style.background = EDITABLE.COLOR_HERO_BG;
+document.getElementById('menu').style.background = EDITABLE.COLOR_FONDO;
+document.getElementById('navbar').style.background = EDITABLE.COLOR_FONDO + 'D9';
+document.getElementById('heroBg').src = EDITABLE.IMG_FONDO_HERO;
+document.getElementById('imgCanciones').src = EDITABLE.IMG_CANCIONES;
+document.getElementById('imgPeliculas').src = EDITABLE.IMG_PELICULAS;
+document.getElementById('imgJuegos').src = EDITABLE.IMG_JUEGOS;
+document.getElementById('imgLuces').src = EDITABLE.IMG_LUCES;
+document.getElementById('aCanciones').href = EDITABLE.LINK_CANCIONES;
+document.getElementById('aPeliculas').href = EDITABLE.LINK_PELICULAS;
+document.getElementById('linkColeccion').href = EDITABLE.LINK_COLECCION;
+document.querySelectorAll('.reveal').forEach(el => el.classList.add('active'));
+document.getElementById('cardJuegos').addEventListener('click', function(){ alert('Juegos'); });
+
+let estadoLuces = { modo: 1, brillo: 70, velocidad: 50, encendido: false, color: "#ff0000" };
+const nombresModo = ["Modo 1","Modo 2","Modo 3","Modo 4","Modo 5","Modo 6","Modo 7","Modo 8","Modo 9","Modo 10"];
+function guardarLuces(){ if(!adminLogueado) return; if(dbLuces){ dbLuces.ref('luces').set(estadoLuces); } }
+async function abrirLuces(){
+  if(adminLogueado){ document.getElementById('lucesModal').style.display = 'flex'; return; }
+  document.getElementById('passError').style.display = 'none';
+  document.getElementById('inputPass').value = '';
+  document.getElementById('passModal').style.display = 'flex';
+  setTimeout(function(){ document.getElementById('inputPass').focus(); }, 100);
+}
+function cerrarPass(){ document.getElementById('passModal').style.display = 'none'; }
+async function entrarLuces(){
+  let pass = document.getElementById('inputPass').value;
+  if(!pass) return;
+  try{
+    await firebase.auth().signInWithEmailAndPassword(ADMIN_EMAIL, pass);
+    adminLogueado = true;
+    document.getElementById('passModal').style.display = 'none';
+    document.getElementById('lucesModal').style.display = 'flex';
+  }catch(e){
+    document.getElementById('passError').style.display = 'block';
+  }
+}
+document.getElementById('inputPass').addEventListener('keydown', function(e){ if(e.key === 'Enter') entrarLuces(); });
+function cerrarLuces(){ document.getElementById('lucesModal').style.display = 'none'; }
+document.getElementById('cardLuces').addEventListener('click', abrirLuces);
+document.getElementById('lucesModal').addEventListener('click', function(e){ if(e.target === this) cerrarLuces(); });
+document.getElementById('passModal').addEventListener('click', function(e){ if(e.target === this) cerrarPass(); });
+function togglePower(){
+  estadoLuces.encendido = !estadoLuces.encendido;
+  document.getElementById('btnPower').textContent = estadoLuces.encendido ? 'ON' : 'OFF';
+  document.getElementById('btnPower').style.background = estadoLuces.encendido ? '#4A3C32' : '#C9BFB6';
+  guardarLuces();
+}
+function cambiarModo(d){
+  estadoLuces.modo += d;
+  if(estadoLuces.modo < 1) estadoLuces.modo = 10;
+  if(estadoLuces.modo > 10) estadoLuces.modo = 1;
+  document.getElementById('modoNombre').textContent = nombresModo[estadoLuces.modo-1];
+  document.getElementById('modoNum').textContent = estadoLuces.modo + ' / 10';
+  guardarLuces();
+}
+function cambiarBrillo(v){ estadoLuces.brillo = parseInt(v); document.getElementById('valBrillo').textContent = v; guardarLuces(); }
+function cambiarVel(v){ estadoLuces.velocidad = parseInt(v); document.getElementById('valVel').textContent = v; guardarLuces(); }
+function toggleColor(){
+  let p = document.getElementById('panelColor');
+  let abierto = p.style.display === 'block';
+  p.style.display = abierto ? 'none' : 'block';
+  document.getElementById('flechaColor').textContent = abierto ? '⌄' : '⌃';
+}
+function cambiarColorHex(hex){
+  estadoLuces.color = hex;
+  document.getElementById('previewColor').style.background = hex;
+  document.getElementById('hexTexto').textContent = hex.toUpperCase();
+  guardarLuces();
+}
+function cambiarHSL(){
+  let h = document.getElementById('inH').value;
+  let s = document.getElementById('inS').value;
+  let l = document.getElementById('inL').value;
+  document.getElementById('vH').textContent = h;
+  document.getElementById('vS').textContent = s;
+  document.getElementById('vL').textContent = l;
+  let color = 'hsl(' + h + ', ' + s + '%, ' + l + '%)';
+  document.getElementById('previewColor').style.background = color;
+  let c = document.createElement('div'); c.style.color = color; document.body.appendChild(c);
+  let rgb = getComputedStyle(c).color; document.body.removeChild(c);
+  let nums = rgb.match(/\d+/g);
+  let hex = '#' + n ums.slice(0,3).map(n => parseInt(n).toString(16).padStart(2,'0')).join('');
+  estadoLuces.color = hex;
+  document.getElementById('hexTexto').textContent = hex.toUpperCase();
+  document.getElementById('colorPicker').value = hex;
+}
+function usarColor(){ guardarLuces(); toggleColor(); }
+if(dbLuces){
+  dbLuces.ref('luces').on('value', function(snap){
+    if(!snap.exists()){
+      if(adminLogueado) dbLuces.ref('luces').set(estadoLuces);
+      return;
+    }
+    let d = snap.val(); estadoLuces = d;
+    document.getElementById('modoNombre').textContent = nombresModo[(d.modo||1)-1];
+    document.getElementById('modoNum').textContent = (d.modo||1) + ' / 10';
+    document.getElementById('sliderBrillo').value = d.brillo ?? 70;
+    document.getElementById('valBrillo').textContent = d.brillo ?? 70;
+    document.getElementById('sliderVel').value = d.velocidad ?? 50;
+    document.getElementById('valVel').textContent = d.velocidad ?? 50;
+    document.getElementById('btnPower').textContent = d.encendido ? 'ON' : 'OFF';
+    document.getElementById('btnPower').style.background = d.encendido ? '#4A3C32' : '#C9BFB6';
+    if(d.color){ document.getElementById('previewColor').style.background = d.color; document.getElementById('hexTexto').textContent = d.color.toUpperCase(); document.getElementById('colorPicker').value = d.color; }
+  });
+}
+</script>
+</body>
+</html>
