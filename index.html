@@ -284,7 +284,7 @@ function cambiarHSL(){
   let c = document.createElement('div'); c.style.color = color; document.body.appendChild(c);
   let rgb = getComputedStyle(c).color; document.body.removeChild(c);
   let nums = rgb.match(/\d+/g);
-  let hex = '#' + n ums.slice(0,3).map(n => parseInt(n).toString(16).padStart(2,'0')).join('');
+  let hex = '#' + nums.slice(0,3).map(n => parseInt(n).toString(16).padStart(2,'0')).join('');
   estadoLuces.color = hex;
   document.getElementById('hexTexto').textContent = hex.toUpperCase();
   document.getElementById('colorPicker').value = hex;
@@ -310,4 +310,4 @@ if(dbLuces){
 }
 </script>
 </body>
-</html>
+</html>      
